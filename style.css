@@ -40,6 +40,11 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
+a,
+button {
+  touch-action: manipulation;
+}
+
 img {
   width: 100%;
   display: block;
@@ -329,6 +334,7 @@ section {
   overflow: hidden;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 
@@ -339,6 +345,7 @@ section {
 .service-card {
   flex: 0 0 calc((100% - 34px) / 2);
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   background: #fff;
   border-radius: 30px;
   overflow: hidden;
@@ -361,6 +368,8 @@ section {
   cursor: pointer;
   z-index: 5;
   transition: 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .service-arrow:hover {
@@ -512,6 +521,8 @@ section {
   box-shadow: 0 10px 25px rgba(0,0,0,0.12);
   cursor: pointer;
   z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .ba-prev {
@@ -545,6 +556,7 @@ section {
   overflow: hidden;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 
@@ -555,6 +567,7 @@ section {
 .review-card {
   flex: 0 0 calc((100% - 56px) / 3);
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   min-height: 280px;
   background: #fff;
   padding: 40px;
@@ -580,6 +593,8 @@ section {
   cursor: pointer;
   z-index: 5;
   transition: 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
 .review-arrow:hover {

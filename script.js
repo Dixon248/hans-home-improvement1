@@ -247,17 +247,60 @@ const serviceNext = document.querySelector(".service-next");
 if (servicesGrid) {
 
   let currentServiceIndex = 0;
+  let serviceTimer;
+  let serviceLocked = false;
+  const serviceAutoDelay = 6500;
 
-  function moveServices(direction) {
+  function getServiceCards() {
+    return servicesGrid.querySelectorAll(".service-card");
+  }
 
-    const serviceCards = servicesGrid.querySelectorAll(".service-card");
+  function getVisibleServiceCount() {
+    return window.innerWidth <= 1100 ? 1 : 2;
+  }
+
+  function scrollToService(index, behavior = "smooth") {
+
+    const serviceCards = getServiceCards();
+    const serviceCard = serviceCards[index];
+
+    if (!serviceCard) {
+      return;
+    }
+
+    servicesGrid.scrollTo({
+      left: serviceCard.offsetLeft - servicesGrid.offsetLeft,
+      behavior
+    });
+
+  }
+
+  function restartServiceTimer() {
+
+    clearTimeout(serviceTimer);
+
+    serviceTimer = setTimeout(() => {
+      moveServices("next", false);
+    }, serviceAutoDelay);
+
+  }
+
+  function moveServices(direction, manual = true) {
+
+    if (serviceLocked) {
+      return;
+    }
+
+    const serviceCards = getServiceCards();
     const serviceCard = serviceCards[0];
 
     if (!serviceCard) {
       return;
     }
 
-    const cardsVisible = window.innerWidth <= 1100 ? 1 : 2;
+    serviceLocked = true;
+
+    const cardsVisible = getVisibleServiceCount();
     const maxIndex = Math.max(serviceCards.length - cardsVisible, 0);
 
     if (direction === "next") {
@@ -266,10 +309,17 @@ if (servicesGrid) {
       currentServiceIndex = currentServiceIndex <= 0 ? maxIndex : currentServiceIndex - 1;
     }
 
-    servicesGrid.scrollTo({
-      left: serviceCards[currentServiceIndex].offsetLeft - servicesGrid.offsetLeft,
-      behavior: "smooth"
-    });
+    scrollToService(currentServiceIndex);
+
+    setTimeout(() => {
+      serviceLocked = false;
+    }, 520);
+
+    if (manual) {
+      restartServiceTimer();
+    } else {
+      restartServiceTimer();
+    }
 
   }
 
@@ -285,11 +335,21 @@ if (servicesGrid) {
     });
   }
 
-  setInterval(() => {
+  servicesGrid.addEventListener("touchstart", restartServiceTimer, { passive: true });
+  servicesGrid.addEventListener("mouseenter", () => clearTimeout(serviceTimer));
+  servicesGrid.addEventListener("mouseleave", restartServiceTimer);
 
-    moveServices("next");
+  window.addEventListener("resize", () => {
 
-  }, 5000);
+    const serviceCards = getServiceCards();
+    const maxIndex = Math.max(serviceCards.length - getVisibleServiceCount(), 0);
+
+    currentServiceIndex = Math.min(currentServiceIndex, maxIndex);
+    scrollToService(currentServiceIndex, "auto");
+
+  });
+
+  restartServiceTimer();
 
 }
 
@@ -304,17 +364,60 @@ const reviewNext = document.querySelector(".review-next");
 if (reviewsGrid) {
 
   let currentReviewIndex = 0;
+  let reviewTimer;
+  let reviewLocked = false;
+  const reviewAutoDelay = 7000;
 
-  function moveReviews(direction) {
+  function getReviewCards() {
+    return reviewsGrid.querySelectorAll(".review-card");
+  }
 
-    const reviewCards = reviewsGrid.querySelectorAll(".review-card");
+  function getVisibleReviewCount() {
+    return window.innerWidth <= 1100 ? 1 : 3;
+  }
+
+  function scrollToReview(index, behavior = "smooth") {
+
+    const reviewCards = getReviewCards();
+    const reviewCard = reviewCards[index];
+
+    if (!reviewCard) {
+      return;
+    }
+
+    reviewsGrid.scrollTo({
+      left: reviewCard.offsetLeft - reviewsGrid.offsetLeft,
+      behavior
+    });
+
+  }
+
+  function restartReviewTimer() {
+
+    clearTimeout(reviewTimer);
+
+    reviewTimer = setTimeout(() => {
+      moveReviews("next", false);
+    }, reviewAutoDelay);
+
+  }
+
+  function moveReviews(direction, manual = true) {
+
+    if (reviewLocked) {
+      return;
+    }
+
+    const reviewCards = getReviewCards();
     const reviewCard = reviewCards[0];
 
     if (!reviewCard) {
       return;
     }
 
-    const cardsVisible = window.innerWidth <= 1100 ? 1 : 3;
+    reviewLocked = true;
+
+    const cardsVisible = getVisibleReviewCount();
     const maxIndex = Math.max(reviewCards.length - cardsVisible, 0);
 
     if (direction === "next") {
@@ -323,10 +426,13 @@ if (reviewsGrid) {
       currentReviewIndex = currentReviewIndex <= 0 ? maxIndex : currentReviewIndex - 1;
     }
 
-    reviewsGrid.scrollTo({
-      left: reviewCards[currentReviewIndex].offsetLeft - reviewsGrid.offsetLeft,
-      behavior: "smooth"
-    });
+    scrollToReview(currentReviewIndex);
+
+    setTimeout(() => {
+      reviewLocked = false;
+    }, 520);
+
+    restartReviewTimer();
 
   }
 
@@ -342,11 +448,21 @@ if (reviewsGrid) {
     });
   }
 
-  setInterval(() => {
+  reviewsGrid.addEventListener("touchstart", restartReviewTimer, { passive: true });
+  reviewsGrid.addEventListener("mouseenter", () => clearTimeout(reviewTimer));
+  reviewsGrid.addEventListener("mouseleave", restartReviewTimer);
 
-    moveReviews("next");
+  window.addEventListener("resize", () => {
 
-  }, 4500);
+    const reviewCards = getReviewCards();
+    const maxIndex = Math.max(reviewCards.length - getVisibleReviewCount(), 0);
+
+    currentReviewIndex = Math.min(currentReviewIndex, maxIndex);
+    scrollToReview(currentReviewIndex, "auto");
+
+  });
+
+  restartReviewTimer();
 
 }
 
