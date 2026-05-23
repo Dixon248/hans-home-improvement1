@@ -8,6 +8,7 @@ const mainNav = document.querySelector(".main-nav");
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
     mainNav.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", mainNav.classList.contains("active"));
   });
 }
 
@@ -22,6 +23,7 @@ navLinks.forEach(link => {
   link.addEventListener("click", () => {
 
     mainNav.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
 
   });
 
@@ -463,6 +465,26 @@ if (careersModal) {
   });
 
 }
+
+document.addEventListener("keydown", (e) => {
+
+  if (e.key !== "Escape") {
+    return;
+  }
+
+  if (mainNav) {
+    mainNav.classList.remove("active");
+  }
+
+  if (menuToggle) {
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (careersModal) {
+    careersModal.classList.remove("active");
+  }
+
+});
 
 if (careersForm) {
 

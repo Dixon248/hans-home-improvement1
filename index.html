@@ -6,9 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Hans Home Improvement</title>
+  <meta name="description" content="Hans Home Improvement provides reliable handyman, carpentry, repair, remodeling, and home improvement services with clean craftsmanship." />
 
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" as="image" href="images/hero-b.png" />
 
   <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -20,15 +22,15 @@
 
   <header class="navbar">
 
-    <a href="#hero" class="logo-section">
-      <img src="images/logo.png" alt="Hans Home Improvement Logo" decoding="async" />
+    <a href="#hero" class="logo-section" aria-label="Hans Home Improvement home">
+      <img src="images/logo.png" alt="Hans Home Improvement Logo" decoding="async" fetchpriority="high" />
 
       <div class="logo-text">
         <h1>Hans Home Improvement</h1>
       </div>
     </a>
 
-    <button class="menu-toggle" aria-label="Open menu">
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
       <i class="fas fa-bars"></i>
     </button>
 
@@ -417,7 +419,7 @@
 
     <div class="ba-slider">
 
-      <button class="slider-btn ba-prev">
+      <button class="slider-btn ba-prev" aria-label="Previous before and after project">
         <i class="fas fa-chevron-left"></i>
       </button>
 
@@ -449,7 +451,7 @@
 
       </div>
 
-      <button class="slider-btn ba-next">
+      <button class="slider-btn ba-next" aria-label="Next before and after project">
         <i class="fas fa-chevron-right"></i>
       </button>
 
@@ -669,11 +671,11 @@
       <input type="hidden" name="from_name" value="Hans Home Improvement Website" />
       <input type="checkbox" name="botcheck" class="hidden-field" tabindex="-1" autocomplete="off" />
 
-      <input type="text" name="name" placeholder="Name" required />
-      <input type="email" name="email" placeholder="Email Address" required />
-      <input type="tel" name="phone" placeholder="Phone Number" required />
+      <input type="text" name="name" placeholder="Name" autocomplete="name" required />
+      <input type="email" name="email" placeholder="Email Address" autocomplete="email" required />
+      <input type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required />
 
-      <textarea name="message" placeholder="Tell us about your project..."></textarea>
+      <textarea name="message" placeholder="Tell us about your project..." required></textarea>
 
       <label class="file-upload">
         <span>Upload Project Photo (Optional)</span>
@@ -749,13 +751,17 @@
 
   <footer class="footer">
 
+    <div class="footer-brand">
+      <a class="footer-call" href="tel:9803343221">Call (980) 334-3221</a>
+    </div>
+
     <div class="footer-links">
       <a href="https://www.thumbtack.com/nc/charlotte/shed-moving/hans-home-improvement-llc/service/534004368242434057?msockid=30eb03956b076adc0568152b6aa06b7c" target="_blank" rel="noopener">Thumbtack</a>
       <a href="#" class="careers-link">Careers</a>
     </div>
 
     <p>
-      © 2026 Hans Home Improvement. All Rights Reserved.
+      &copy; 2026 Hans Home Improvement. All Rights Reserved.
     </p>
 
   </footer>
@@ -782,9 +788,9 @@
         <input type="hidden" name="from_name" value="Hans Home Improvement Careers Form" />
         <input type="checkbox" name="botcheck" class="hidden-field" tabindex="-1" autocomplete="off" />
 
-        <input type="text" name="name" placeholder="Full Name" required />
-        <input type="email" name="email" placeholder="Email Address" required />
-        <input type="tel" name="phone" placeholder="Phone Number" required />
+        <input type="text" name="name" placeholder="Full Name" autocomplete="name" required />
+        <input type="email" name="email" placeholder="Email Address" autocomplete="email" required />
+        <input type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required />
         <input type="text" name="experience" placeholder="Experience / Trade Skills" />
         <textarea name="message" placeholder="Tell us about yourself..."></textarea>
 
